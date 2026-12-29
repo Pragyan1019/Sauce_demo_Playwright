@@ -11,7 +11,6 @@ test.describe('checkoutPage all tests',()=>{
     let cart:CartPage;
     let checkout :CheckoutPage;
     let ckout :CheckOutPage2;
-    let addeditemsName:string[];
     test.beforeEach('Login,Inventory,Cart pages work here',async({page})=>{
         login = new LoginPage(page);
         inventory = new InventoryPage(page);
@@ -22,8 +21,6 @@ test.describe('checkoutPage all tests',()=>{
         await login.logintopage('standard_user','secret_sauce');
         await inventory.addToCart("Sauce Labs Backpack");
         await inventory.addToCart("Sauce Labs Onesie");
-        const addeditemsName = ['Sauce Labs Backpack','Sauce Labs Onesie'].sort();
-        const addeditemsPrice = ['$29.99','$7.99'].sort();
         await inventory.shopping_cart_btn.click();
         await cart.checkoutBtn();
         await checkout.checkoutFormFill('Pragyan','Ghimire','4335');
@@ -43,21 +40,16 @@ test.describe('checkoutPage all tests',()=>{
         await expect(page).toHaveURL('https://www.saucedemo.com/checkout-complete.html');
     })
     test('correct items added test @critcial',async()=>{
-        const itemsName = (await ckout.getInventoryItemName()).sort();
-        const itemsPrice = (await ckout.getInventoryItemPrice()).sort();
-        expect(itemsName).toEqual(['Sauce Labs Backpack','Sauce Labs Onesie'].sort())
-        expect(itemsPrice).toEqual(['$29.99','$7.99'].sort())
+        await expect(ckout.inventory_item_name).toHaveText(['Sauce Labs Backpack','Sauce Labs Onesie']);
+        await expect(ckout.inventory_item_price).toHaveText(['$29.99','$7.99']);
     })
     test('total price test @critical',async()=>{
-        const totalPrice = await ckout.getTotalPrice();
-        expect(totalPrice[0]).toContain('$41.02');
+        await expect(ckout.total_label).toContainText('$41.02');
     })
     test('tax price test @critical',async()=>{
-        const taxPrice = await ckout.getTax();
-        expect(taxPrice[0]).toContain('$3.04');
+        await expect(ckout.tax_label).toContainText('$3.04');
     })
     test('item total price test @critical',async()=>{
-        const itemTotalPrice = await ckout.getSubTotal();
-        expect(itemTotalPrice[0]).toContain('$37.98');
+        await expect(ckout.sub_total_label).toContainText('$37.98');
     })
 })
