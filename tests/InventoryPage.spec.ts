@@ -56,12 +56,12 @@ test.describe("Inventory test", () => {
         expect(sortedProductNames).toEqual(expectedSortedNames);
       } else if (option.option == "hilo") {
         const expectedSortedPrices = [...sortedProductPrices].sort(
-          (a, b) => parseFloat(b) - parseFloat(a),
+          (a, b) => b - a,
         );
         expect(sortedProductPrices).toEqual(expectedSortedPrices);
       } else if (option.option == "lohi") {
         const expectedSortedPrices = [...sortedProductPrices].sort(
-          (a, b) => parseFloat(a) - parseFloat(b),
+          (a, b) => a - b,
         );
         expect(sortedProductPrices).toEqual(expectedSortedPrices);
       }

@@ -93,9 +93,12 @@ Smoke tests are executed on every build, regression tests are executed nightly.
 — Login is the precondition for all the tests that are executed after login.
 By using beforeEach, we don’t have to repeat the login code in all the tests.
 
+## CI and browsers:
+
+- GitHub Actions is configured to run the suite on every push and pull request to main
+- Chromium, Firefox and WebKit projects are configured in playwright.config.ts
+
 ## Limitations:
 
 - No API testing is required as there is no API in saucedemo
-- No cross-browser configuration is set up
-- No CI/CD is implemented
 - The test is dependent on saucedemo running; there is no mocking

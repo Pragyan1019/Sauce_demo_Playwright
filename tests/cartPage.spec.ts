@@ -17,8 +17,8 @@ test.describe('Cartpage test',()=>{
         await login.logintopage("standard_user", "secret_sauce");  
         await inventory.addToCart("Sauce Labs Backpack");
         await inventory.addToCart("Sauce Labs Onesie");
-        addedItemsNames = ['Sauce Labs Backpack','Sauce Labs Onesie'].sort();
-        addItemsPrice = ['$29.99','$7.99'].sort();
+        addedItemsNames = ['Sauce Labs Backpack','Sauce Labs Onesie'];
+        addItemsPrice = ['$29.99','$7.99'];
         await inventory.goToCart();  
     })
     test('items visibility @smoke',async({page})=>{
@@ -38,14 +38,12 @@ test.describe('Cartpage test',()=>{
         await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
     })
     test('inventory items test @critical',async({page})=>{
-        const cartInventoryItemsNames = (await cart.getProductsName()).sort();
-        const cartInventoryItemsPrices = (await cart.getProductPrice()).sort();
-        expect(cartInventoryItemsNames).toEqual(addedItemsNames);
-        expect(cartInventoryItemsPrices).toEqual(addItemsPrice)
+        await expect(cart.item_title).toHaveText(addedItemsNames);
+        await expect(cart.item_price).toHaveText(addItemsPrice);
     })
     test('remove from cart @critical',async({page})=>{
         await cart.removeFromCart('Sauce Labs Backpack');
-        expect(await cart.getProductsName()).not.toContain('Sauce Labs Backpack');
+        await expect(cart.item_title).toHaveText(['Sauce Labs Onesie']);
         
     })
 })

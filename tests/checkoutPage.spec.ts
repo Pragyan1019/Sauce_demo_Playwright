@@ -37,7 +37,7 @@ test.describe('checkoutPage all tests',()=>{
     })
     test('visibility of form',async()=>{
         await expect(checkout.checkout_page_title).toBeVisible();
-        expect(checkout.checkout_page_title).toHaveText('Checkout: Your Information')
+        await expect(checkout.checkout_page_title).toHaveText('Checkout: Your Information')
         await expect(checkout.checkout_info_form).toBeVisible();
     })
     invalidData.forEach(({Fname,Lname,Pcode,errormessage})=>{

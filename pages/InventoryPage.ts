@@ -30,7 +30,7 @@ export class InventoryPage {
     this.page = page;
     this.title = page.locator('[data-test="title"]');
     this.open_menu = page.getByRole("button", { name: "Open Menu" });
-    this.sidebar = page.locator('div').filter({ hasText: /^All ItemsAboutLogoutReset App State$/ });
+    this.sidebar = page.locator('.bm-menu-wrap');
     this.all_items_sidebar = page.locator(
       '[data-test="inventory-sidebar-link"]',
     );
@@ -93,7 +93,8 @@ export class InventoryPage {
   async getProductNames(): Promise<string[]> {
     return await this.item_title.allTextContents();
   }
-  async getProductPrices(): Promise<string[]>{
-    return await this.item_price.allTextContents();
+  async getProductPrices(): Promise<number[]>{
+    const prices = await this.item_price.allTextContents();
+    return prices.map((price) => parseFloat(price.replace("$", "")));
   }
 }
